@@ -1,7 +1,26 @@
 import { describe, expect, it } from "vitest";
+import { lessons } from "@/data/lessons";
 import { getFirstLessonId, getLessonById, getNextLessonId, getOrderedLessons } from "./course";
 
 describe("course helpers", () => {
+  it("includes guided teaching content for every lesson", () => {
+    expect(lessons).toHaveLength(5);
+
+    for (const lesson of lessons) {
+      expect((lesson as any).opening).toBeTypeOf("string");
+      expect((lesson as any).opening).not.toHaveLength(0);
+      expect((lesson as any).teachingTips).toBeTypeOf("string");
+      expect((lesson as any).teachingTips).not.toHaveLength(0);
+      expect((lesson as any).pathRole).toBeTypeOf("string");
+      expect((lesson as any).pathRole).not.toHaveLength(0);
+
+      for (const section of lesson.sections) {
+        expect((section as any).example).toBeTypeOf("string");
+        expect((section as any).example).not.toHaveLength(0);
+      }
+    }
+  });
+
   it("returns lessons in the expected learning order", () => {
     const lessons = getOrderedLessons();
 

@@ -422,9 +422,21 @@ button {
   gap: 16px;
   position: relative;
   z-index: 1;
+  padding-left: 16px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 32px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(157, 83, 49, 0.18), transparent);
 }
 
 .timeline-item {
+  position: relative;
   display: grid;
   gap: 14px;
   padding: 18px;
@@ -432,6 +444,19 @@ button {
   border-radius: var(--radius-lg);
   background: rgba(255, 252, 247, 0.62);
   box-shadow: 0 8px 20px rgba(84, 58, 29, 0.05);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-strong);
+  border: 2px solid rgba(157, 83, 49, 0.28);
+  box-shadow: 0 0 0 4px rgba(255, 251, 245, 0.78);
 }
 
 .timeline-top {
@@ -482,6 +507,23 @@ button {
   outline: none;
 }
 
+.timeline-path-role {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid rgba(157, 83, 49, 0.18);
+  background: rgba(255, 251, 246, 0.5);
+  color: var(--muted);
+}
+
+.timeline-path-label {
+  color: var(--accent-deep);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -515,6 +557,40 @@ button {
   background: rgba(147, 123, 93, 0.14);
 }
 
+.course-progress-note {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 22px;
+  padding: 18px 20px;
+  background: rgba(255, 251, 245, 0.66);
+}
+
+.course-progress-copy {
+  margin: 0;
+}
+
+.course-progress-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.course-progress-step {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(138, 61, 31, 0.12);
+}
+
+.course-progress-step strong {
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
 .lesson-grid {
   display: grid;
   gap: 28px;
@@ -532,6 +608,53 @@ button {
   margin-bottom: 24px;
   padding-bottom: 22px;
   border-bottom: 1px solid rgba(112, 83, 56, 0.12);
+}
+
+.lesson-opening {
+  display: grid;
+  gap: 16px;
+  padding: 2px 0 2px;
+}
+
+.lesson-opening-copy {
+  margin: 0;
+}
+
+.lesson-goal-callout,
+.lesson-section-example,
+.teaching-tip {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 251, 246, 0.74);
+  border: 1px solid rgba(138, 61, 31, 0.14);
+  box-shadow: 0 8px 18px rgba(84, 58, 29, 0.04);
+}
+
+.lesson-goal-callout strong,
+.lesson-section-example .note-label,
+.teaching-tip .note-label {
+  margin-bottom: 0;
+}
+
+.lesson-goal-callout p,
+.lesson-section-example p,
+.teaching-tip p,
+.lesson-recap p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.lesson-goal-callout strong {
+  color: var(--accent-deep);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-opening-path {
+  margin: 0;
 }
 
 .lesson-example,
@@ -553,6 +676,24 @@ button {
 .lesson-section h3,
 .lesson-aside h3 {
   margin-top: 0;
+}
+
+.lesson-section-body {
+  margin-bottom: 16px;
+}
+
+.lesson-recap {
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-recap-copy {
+  margin: 0;
+}
+
+.lesson-next-step {
+  margin: 0;
+  color: var(--accent-deep);
 }
 
 .lesson-aside {

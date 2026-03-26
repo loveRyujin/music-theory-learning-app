@@ -1,4 +1,5 @@
 import React from "react";
+import { CourseProgressNote } from "@/components/course-progress-note";
 import { CourseTimeline } from "@/components/course-timeline";
 
 export default function CoursePage() {
@@ -12,6 +13,7 @@ export default function CoursePage() {
       <p className="course-note muted">
         这条路径刻意做得很短，像一份讲义目录。它不催你冲刺，只负责把顺序讲清楚。
       </p>
+      <CourseProgressNote />
       <CourseTimeline />
     </main>
   );

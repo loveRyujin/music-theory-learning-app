@@ -34,6 +34,10 @@ export function CourseTimeline() {
             <StatusPill status={statuses[lesson.id] ?? "未开始"} />
           </div>
           <p className="muted">{lesson.summary}</p>
+          <p className="timeline-path-role">
+            <span className="timeline-path-label">为什么现在学</span>
+            <span>{lesson.pathRole}</span>
+          </p>
           <Link className="timeline-link" href={`/lesson/${lesson.id}`}>
             进入本节
           </Link>

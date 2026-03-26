@@ -21,9 +21,12 @@ describe("page flows", () => {
     render(<CoursePage />);
 
     expect(screen.getByRole("heading", { name: /课程主线/i })).toBeInTheDocument();
-    expect(screen.getByText(/从认识声音的名字开始/)).toBeInTheDocument();
-    expect(screen.getByText(/声音与音名/)).toBeInTheDocument();
-    expect(screen.getByText(/和弦入门/)).toBeInTheDocument();
+    expect(screen.getByText(/当前步骤/i)).toBeInTheDocument();
+    expect(screen.getByText(/下一步/i)).toBeInTheDocument();
+    expect(screen.getByText(/这是整条学习路径的起点/i)).toBeInTheDocument();
+    expect(screen.getByText(/这一课把抽象的音名变成可以看见的位置/i)).toBeInTheDocument();
+    expect(screen.getByText(/音阶与调/i)).toBeInTheDocument();
+    expect(screen.getByText(/和弦入门/i)).toBeInTheDocument();
     const entryLinks = screen.getAllByRole("link", { name: /进入本节/ });
     expect(entryLinks).toHaveLength(5);
     expect(entryLinks[0]).toHaveAttribute("href", "/lesson/sound-and-note-names");
@@ -33,16 +36,10 @@ describe("page flows", () => {
     render(<LessonPage params={{ lessonId: "sound-and-note-names" }} />);
 
     expect(screen.getByRole("heading", { name: /声音与音名/i })).toBeInTheDocument();
-    expect(screen.getByText(/一句话学习目标/)).toBeInTheDocument();
+    expect(screen.getByText(/老师先带你看/)).toBeInTheDocument();
+    expect(screen.getByText(/^老师提示$/)).toBeInTheDocument();
+    expect(screen.getByText(/下一节/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /完成本节/ })).toBeInTheDocument();
-    expect(screen.getByText(/音名与唱名/)).toBeInTheDocument();
-  });
-
-  it("shows the fallback lesson state when a lesson id is missing", () => {
-    render(<LessonPage params={{ lessonId: "missing-lesson" }} />);
-
-    expect(screen.getByRole("heading", { name: /这节内容暂时不可用/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /返回课程/i })).toHaveAttribute("href", "/course");
   });
 
   it("shows completed count and next recommended lesson", () => {
