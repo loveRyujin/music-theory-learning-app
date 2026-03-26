@@ -1,16 +1,17 @@
 :root {
-  --bg: #f5ede1;
-  --bg-strong: #e7d7bf;
-  --surface: rgba(251, 245, 235, 0.94);
-  --surface-strong: #fffaf2;
-  --text: #2d241c;
-  --muted: #685746;
-  --line: rgba(99, 76, 50, 0.18);
-  --accent: #a85d36;
-  --accent-deep: #7f4223;
-  --accent-soft: #d9b58f;
-  --gold: #b48732;
-  --shadow: 0 10px 24px rgba(84, 58, 29, 0.08);
+  --bg: #f4eadc;
+  --bg-strong: #e6d3bc;
+  --surface: rgba(253, 248, 240, 0.9);
+  --surface-strong: #fffaf3;
+  --text: #2f241b;
+  --muted: #6b5846;
+  --line: rgba(92, 67, 42, 0.18);
+  --accent: #9d5331;
+  --accent-deep: #73391d;
+  --accent-soft: #d7b089;
+  --gold: #b68739;
+  --shadow: 0 12px 30px rgba(84, 58, 29, 0.08);
+  --shadow-strong: 0 16px 44px rgba(84, 58, 29, 0.12);
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -28,10 +29,27 @@ body {
   margin: 0;
   min-width: 320px;
   color: var(--text);
+  position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(255, 248, 239, 0.96), rgba(244, 234, 219, 0.98)),
+    radial-gradient(circle at 10% 0%, rgba(220, 185, 132, 0.34), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(167, 93, 54, 0.14), transparent 28%),
+    linear-gradient(180deg, rgba(255, 250, 242, 0.94), rgba(244, 233, 218, 0.98)),
     linear-gradient(90deg, rgba(180, 135, 50, 0.05), rgba(127, 66, 35, 0.04));
   font-family: "Georgia", "Times New Roman", serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.28), transparent 24%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.18), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(159, 104, 62, 0.05), transparent 26%);
+  opacity: 0.95;
 }
 
 a {
@@ -46,7 +64,7 @@ button {
 .shell {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 22px 22px 28px;
 }
 
 .panel {
@@ -54,6 +72,7 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
 }
 
 .site-header {
@@ -63,6 +82,7 @@ button {
   gap: 24px;
   margin-bottom: 28px;
   padding: 18px 22px;
+  background: rgba(255, 250, 244, 0.78);
 }
 
 .brand-mark {
@@ -71,7 +91,7 @@ button {
 }
 
 .brand-mark strong {
-  font-size: 1rem;
+  font-size: 0.98rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -90,23 +110,27 @@ button {
 .nav-link {
   padding: 10px 14px;
   border-radius: 999px;
+  border: 1px solid transparent;
   color: var(--muted);
+  background: rgba(255, 251, 246, 0.32);
 }
 
 .nav-link:hover,
 .nav-link:focus-visible {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 251, 246, 0.8);
+  border-color: rgba(130, 92, 60, 0.12);
   outline: none;
 }
 
 .hero {
+  position: relative;
   display: grid;
   gap: 32px;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  padding: 38px;
+  padding: 40px;
   background:
-    linear-gradient(180deg, rgba(255, 249, 241, 0.96), rgba(246, 237, 225, 0.98)),
+    linear-gradient(180deg, rgba(255, 250, 244, 0.98), rgba(246, 236, 223, 0.98)),
     repeating-linear-gradient(
       0deg,
       transparent 0,
@@ -114,6 +138,29 @@ button {
       rgba(120, 93, 61, 0.05) 36px,
       rgba(120, 93, 61, 0.05) 37px
     );
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -28% auto;
+  width: 280px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167, 93, 54, 0.16), transparent 66%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 22%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, rgba(129, 90, 54, 0.08), transparent);
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -138,7 +185,7 @@ button {
 .page-title {
   margin: 0;
   line-height: 0.95;
-  font-size: clamp(3rem, 7vw, 5.2rem);
+  font-size: clamp(3rem, 6.6vw, 5.15rem);
 }
 
 .hero p,
@@ -171,6 +218,7 @@ button {
 .primary-button {
   background: #a85d36;
   color: #fff6ef;
+  box-shadow: 0 10px 20px rgba(157, 83, 49, 0.16);
 }
 
 .secondary-button {
@@ -188,12 +236,26 @@ button {
 
 .hero-copy {
   max-width: 42rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-note,
+.lesson-aside-note,
+.course-note {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(112, 83, 56, 0.12);
 }
 
 .hero-board {
   display: grid;
   gap: 18px;
   align-content: start;
+  position: relative;
+  z-index: 1;
 }
 
 .note-sheet {
@@ -209,6 +271,7 @@ button {
       rgba(118, 93, 62, 0.06) 35px
     );
   border-radius: 18px;
+  box-shadow: var(--shadow-strong);
 }
 
 .note-sheet-rule {
@@ -240,9 +303,9 @@ button {
   padding: 18px 18px 16px;
   border: 1px solid rgba(137, 99, 58, 0.18);
   border-radius: 18px;
-  background: linear-gradient(180deg, rgba(233, 215, 187, 0.9), rgba(223, 199, 165, 0.94));
-  box-shadow: 0 8px 20px rgba(88, 60, 30, 0.08);
-  transform: rotate(-1.5deg);
+  background: linear-gradient(180deg, rgba(236, 219, 193, 0.92), rgba(223, 199, 165, 0.96));
+  box-shadow: 0 10px 24px rgba(88, 60, 30, 0.1);
+  transform: rotate(-1.25deg);
 }
 
 .desk-card p {
@@ -338,9 +401,27 @@ button {
   font-size: 1.85rem;
 }
 
+.timeline-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -3% -9% auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(182, 135, 57, 0.14), transparent 68%);
+  pointer-events: none;
+}
+
 .timeline {
   display: grid;
   gap: 16px;
+  position: relative;
+  z-index: 1;
 }
 
 .timeline-item {
@@ -350,6 +431,7 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: rgba(255, 252, 247, 0.62);
+  box-shadow: 0 8px 20px rgba(84, 58, 29, 0.05);
 }
 
 .timeline-top {
@@ -357,6 +439,23 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.timeline-index {
+  min-width: 2.2rem;
+  font-size: 0.85rem;
+  line-height: 2.2rem;
+  text-align: center;
+  border-radius: 999px;
+  color: var(--accent-deep);
+  background: rgba(157, 83, 49, 0.08);
+  border: 1px solid rgba(157, 83, 49, 0.12);
 }
 
 .timeline-stage {
@@ -374,6 +473,7 @@ button {
 .timeline-link {
   color: var(--accent-deep);
   font-weight: 600;
+  width: fit-content;
 }
 
 .timeline-link:hover,
@@ -417,7 +517,7 @@ button {
 
 .lesson-grid {
   display: grid;
-  gap: 24px;
+  gap: 28px;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
 }
 
@@ -430,6 +530,8 @@ button {
   display: grid;
   gap: 8px;
   margin-bottom: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(112, 83, 56, 0.12);
 }
 
 .lesson-example,
@@ -445,6 +547,7 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: rgba(255, 251, 246, 0.7);
+  box-shadow: 0 8px 18px rgba(84, 58, 29, 0.04);
 }
 
 .lesson-section h3,
@@ -455,6 +558,16 @@ button {
 .lesson-aside {
   display: grid;
   gap: 18px;
+  align-content: start;
+  position: sticky;
+  top: 22px;
+}
+
+.lesson-aside-note strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
 .stat-list {
@@ -467,6 +580,7 @@ button {
   border-radius: var(--radius-lg);
   background: rgba(255, 251, 246, 0.72);
   border: 1px solid var(--line);
+  box-shadow: 0 8px 18px rgba(84, 58, 29, 0.04);
 }
 
 .stat-item strong {
@@ -509,6 +623,15 @@ button {
   }
 
   .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lesson-aside {
+    position: static;
+  }
+
+  .timeline-top {
     align-items: flex-start;
     flex-direction: column;
   }

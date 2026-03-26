@@ -18,6 +18,12 @@ export function Hero() {
             查看进度
           </Link>
         </div>
+        <div className="hero-note">
+          <span className="note-label">课堂节奏</span>
+          <p className="muted">
+            每一页都按讲义、例子和回顾来展开，先听懂，再记住，再去练。
+          </p>
+        </div>
       </div>
 
       <div className="hero-board">

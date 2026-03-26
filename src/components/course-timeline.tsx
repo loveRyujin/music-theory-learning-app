@@ -19,12 +19,17 @@ export function CourseTimeline() {
 
   return (
     <div className="timeline">
-      {lessons.map((lesson) => (
+      {lessons.map((lesson, index) => (
         <article key={lesson.id} className="timeline-item">
           <div className="timeline-top">
-            <div>
-              <div className="timeline-stage">Stage {lesson.stage}</div>
-              <h3 className="timeline-title">{lesson.title}</h3>
+            <div className="timeline-heading">
+              <span className="timeline-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <div className="timeline-stage">Stage {lesson.stage}</div>
+                <h3 className="timeline-title">{lesson.title}</h3>
+              </div>
             </div>
             <StatusPill status={statuses[lesson.id] ?? "未开始"} />
           </div>
